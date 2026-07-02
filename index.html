@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Kofe Dəvəti</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.box{text-align:center;}
+
+h1{
+    color:#fff;
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yesBtn{background:#4CAF50;color:white;}
+#noBtn{background:#f44336;color:white;position:absolute;}
+
+.timeBtn{
+    background:#fff;
+    color:#333;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h1>
+🌹 Nəzrin xanım 🌹<br><br>
+Bu axşam maşında mənimlə kofe içə-içə söhbət etmək istəyirsən?
+</h1>
+
+<button id="yesBtn" onclick="yesClick()">HƏ</button>
+<button id="noBtn" onmouseover="moveButton()">YOX</button>
+</div>
+
+<script>
+
+function yesClick(){
+    document.body.innerHTML=`
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ffdde1;text-align:center;font-family:Arial;">
+        <div>
+            <h1 style="font-size:45px;color:#e91e63;">Superrr!</h1>
+
+            <h2>Deməli bu axşam kofe məndən</h2>
+
+            <button onclick="showTimes()" 
+                style="padding:15px 30px;font-size:20px;border:none;border-radius:10px;background:#4CAF50;color:white;cursor:pointer;">
+                Saatını sən seç
+            </button>
+
+            <div id="times" style="margin-top:20px;"></div>
+        </div>
+    </div>`;
+}
+
+// SAATLAR
+function showTimes(){
+    document.getElementById("times").innerHTML=`
+        <button class="timeBtn" onclick="fakeClick()" onmouseover="runAway(this)">16:30</button>
+        <button class="timeBtn" onclick="fakeClick()">17:00</button>
+        <button class="timeBtn" onclick="fakeClick()" onmouseover="runAway(this)">18:00</button>
+        <button class="timeBtn" onclick="fakeClick()">18:30</button>
+
+        <button class="timeBtn" onclick="finalYes()">20:30</button>
+
+        <button class="timeBtn" onclick="fakeClick()" onmouseover="runAway(this)">21:00</button>
+        <button class="timeBtn" onclick="fakeClick()">21:30</button>
+        <button class="timeBtn" onclick="fakeClick()" onmouseover="runAway(this)">22:00</button>
+        <button class="timeBtn" onclick="fakeClick()">22:30</button>
+
+        <div id="msg" style="margin-top:20px;"></div>
+    `;
+}
+
+// QAÇAN BUTTONLAR
+function runAway(btn){
+    let x = Math.random()*(window.innerWidth-120);
+    let y = Math.random()*(window.innerHeight-70);
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// MESAJ (RENGLİ OLDU)
+function fakeClick(){
+    let msg = document.getElementById("msg");
+
+    msg.style.fontSize = "28px";
+    msg.style.fontWeight = "bold";
+    msg.style.color = "#ff4d6d";   // 🔥 artıq ağ deyil
+
+    msg.innerHTML = "AZZZ MƏNDƏ ANCAQ 20:30DA ALINIR";
+
+    setTimeout(()=>{
+        msg.innerHTML = "";
+    },2500);
+}
+
+// FINAL
+function finalYes(){
+    document.body.innerHTML=`
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ffdde1;text-align:center;font-family:Arial;">
+        <div>
+            <h1 style="font-size:55px;color:#e91e63;">Razılaşdı</h1>
+            <h2>20:30-da görüşürük</h2>
+        </div>
+    </div>`;
+}
+
+// YOX QAÇIR
+function moveButton(){
+    let x=Math.random()*(window.innerWidth-120);
+    let y=Math.random()*(window.innerHeight-70);
+
+    document.getElementById("noBtn").style.left=x+"px";
+    document.getElementById("noBtn").style.top=y+"px";
+}
+
+</script>
+
+</body>
+</html>
